@@ -29,7 +29,7 @@ pip install -r requirements.txt
 
 ## TODO
 
-- CPU and GPU demo
+- CPU demo
 
 ## Contents
 
@@ -37,6 +37,7 @@ pip install -r requirements.txt
 1. [Models](#Models)
 1. [Training](#Training)
 1. [Testing](#Testing)
+1. [Demo](#Demo)
 1. [Results](#Results)
 1. [Citation](#Citation)
 1. [Acknowledgements](#Acknowledgements)
@@ -103,6 +104,28 @@ Download the models [here]().
   cd code
   python3 test.py SCHAN-light+_x2
   ```
+
+## Demo
+
+- Prepare [models](#Models) in `save/`.
+
+- Prepare input images in `demo/input/`.
+
+- Cd to `code/` and use `gpu_demo.py` to do SR with GPU and CUDA. Output images will be saved in `demo/output/`. For example:
+
+  ```shell
+  cd code
+  python3 gpu_demo.py SCHAN-light+_x2
+  ```
+
+- Cd to `code/` and use `cpu_demo.py` to do SR with CPU. Output images will be saved in `demo/output/`. For example:
+
+```shell
+cd code
+python3 gpu_demo.py SCHAN-light+_x2
+```
+
+
 
 ## Results
 
