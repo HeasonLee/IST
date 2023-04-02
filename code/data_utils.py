@@ -1,7 +1,4 @@
-import os
-import sys
 from torch.utils.data import DataLoader
-import torch.nn as nn
 import random
 import numpy as np
 import math
@@ -11,12 +8,6 @@ from pytorch_msssim import ssim
 import torch.utils.data as data
 import skimage.color as sc
 import os
-from tqdm import tqdm
-import logging
-import time
-import importlib
-import glob
-from torch.optim.lr_scheduler import MultiStepLR, StepLR
 
 
 def rgb_to_ycbcr(image: torch.Tensor) -> torch.Tensor:
@@ -122,37 +113,27 @@ def crop_patch(lr, hr, patch_size, scale, augment=True):
     return lr_patch, hr_patch
 
 
-class DIV2K(data.Dataset):
+class DF2K(data.Dataset):
     def __init__(
-            self, HR_folder, LR_folder, CACHE_folder,
+            self, folder,
             train=True, augment=True, scale=2, colors=1,
-            patch_size=96, repeat=168, train_dataset='DIV2K'
+            patch_size=96, repeat=168, train_dataset='DF2K'
     ):
-        super(DIV2K, self).__init__()
-        self.HR_folder = HR_folder
-        self.LR_folder = LR_folder
+        super(DF2K, self).__init__()
+        self.HR_folder = os.path.join(folder, 'DF2K_train', 'HR')
+        self.LR_folder = os.path.join(folder, 'DF2K_train')
         self.augment = augment
-        self.img_postfix = '.png'
+        self.img_postfix = '.npy'
         self.scale = scale
         self.colors = colors
         self.patch_size = patch_size
         self.repeat = repeat
         self.nums_trainset = 0
         self.train = train
-        self.cache_dir = CACHE_folder
-
-        ## for raw png images
         self.hr_filenames = []
         self.lr_filenames = []
-        ## for numpy array data
-        self.hr_npy_names = []
-        self.lr_npy_names = []
-        ## store in ram
-        self.hr_images = []
-        self.lr_images = []
 
-        ## generate dataset
-
+        #  generate dataset
         for i in range(1, 801):
             idx = str(i).zfill(4)
             hr_filename = os.path.join(self.HR_folder, idx + self.img_postfix)
@@ -170,25 +151,6 @@ class DIV2K(data.Dataset):
                 self.lr_filenames.append(lr_filename)
         self.nums_trainset = len(self.hr_filenames)
 
-        LEN = self.nums_trainset
-        hr_dir = os.path.join(self.cache_dir, 'HR')
-        lr_dir = os.path.join(self.cache_dir, 'X{}'.format(self.scale))
-        if not os.path.exists(hr_dir):
-            os.makedirs(hr_dir)
-        else:
-            for i in range(LEN):
-                hr_npy_name = self.hr_filenames[i].split('/')[-1].replace('.png', '.npy')
-                hr_npy_name = os.path.join(hr_dir, hr_npy_name)
-                self.hr_npy_names.append(hr_npy_name)
-
-        if not os.path.exists(lr_dir):
-            os.makedirs(lr_dir)
-        else:
-            for i in range(LEN):
-                lr_npy_name = self.lr_filenames[i].split('/')[-1].replace('.png', '.npy')
-                lr_npy_name = os.path.join(lr_dir, lr_npy_name)
-                self.lr_npy_names.append(lr_npy_name)
-
     def __len__(self):
         if self.train:
             return self.nums_trainset * self.repeat
@@ -199,7 +161,7 @@ class DIV2K(data.Dataset):
         # get periodic index
         idx = idx % self.nums_trainset
         # get whole image
-        hr, lr = np.load(self.hr_npy_names[idx]), np.load(self.lr_npy_names[idx])
+        hr, lr = np.load(self.hr_filenames[idx]), np.load(self.lr_filenames[idx])
         if self.train:
             train_lr_patch, train_hr_patch = crop_patch(lr, hr, self.patch_size, self.scale, self.augment)
             return train_lr_patch, train_hr_patch
@@ -209,10 +171,10 @@ class DIV2K(data.Dataset):
 def create_datasets(batch_size, patch_size, scale, data_path, train_dataset, data_augment):
     colors = 3
     threads = 8
-    div2k = DIV2K(
+    div2k = DF2K(
         os.path.join(data_path, 'DIV2K/DIV2K_train_HR'),
         os.path.join(data_path, 'DIV2K/DIV2K_train_LR_bicubic'),
-        os.path.join(data_path, 'div2k_train'),
+        os.path.join(data_path, 'DF2K_train'),
         train=True,
         augment=True,
         scale=scale,
@@ -250,6 +212,6 @@ def create_datasets(batch_size, patch_size, scale, data_path, train_dataset, dat
     else:
         selected = ''
         for i in range(len(valid_dataloaders)):
-            selected += ", " + valid_dataloaders[i]['name']
+            selected += valid_dataloaders[i]['name']
         print('select {} for evaluation! '.format(selected))
     return train_dataloader, valid_dataloaders

@@ -1,6 +1,6 @@
 # SCHAN: Spatial-Channel Hybrid Attention Network for Single Image Super-Resolution
 
-Hesong Li, [Ying Fu](https://ying-fu.github.io/), [Yulun Zhang](http://yulunzhang.com/), and Debing Zhang, "SCHAN: Spatial-Channel Hybrid Attention Network for Single Image Super-Resolution", ICCV, 2023
+Hesong Li, [Ying Fu](https://ying-fu.github.io/), [Yulun Zhang](http://yulunzhang.com/), and Debing Zhang, "SCHAN: Spatial-Channel Hybrid Attention Network for Single Image Super-Resolution", 2023
 
 [paper] [arXiv] [supplementary material] [[visual results]()] [[pretrained models]()]
 
@@ -29,7 +29,7 @@ pip install -r requirements.txt
 
 ## TODO
 
-- CPU demo
+- Training on other datasets.
 
 ## Contents
 
@@ -46,7 +46,7 @@ pip install -r requirements.txt
 
 ## Datasets
 
-Download training datasets (DIV2K + Flicr2K) and testing datasets (Set5 + Set14 + BSD100 + Urban100 + Manga109) [here]() and put them into `data/`.
+Download training datasets (DIV2K + Flicr2K) and testing datasets (Set5 + Set14 + BSD100 + Urban100 + Manga109) [here](https://pan.baidu.com/s/1moT1upzaDLQabFiXrmOBXg?pwd=dlv4),  decompress them together, and replace the folder `data/` in this depository with the decompressed foder `data/`.
 
 ## Models
 
@@ -61,24 +61,24 @@ Download training datasets (DIV2K + Flicr2K) and testing datasets (Set5 + Set14 
 | SCHAN-light+_x2 | Lightweight SR           | 2     |  DIV2K + Flicr2K  |  581K  | 165.5G |
 | SCHAN-light+_x3 | Lightweight SR           | 3     |  DIV2K + Flicr2K  |  589K  | 73.7G  |
 | SCHAN-light+_x4 | Lightweight SR           | 4     |  DIV2K + Flicr2K  |  600K  | 44.4G  |
-| SCHAN-tiny_x2   | Extremely Lightweight SR | 2     |  DIV2K + Flicr2K  |  239K  | 70.7G  |
-| SCHAN-tiny_x2   | Extremely Lightweight SR | 3     |  DIV2K + Flicr2K  |  247K  | 32.0G  |
-| SCHAN-tiny_x2   | Extremely Lightweight SR | 4     |  DIV2K + Flicr2K  |  258K  | 19.6G  |
+| SCHAN-tiny_x2   | Extremely lightweight SR | 2     |  DIV2K + Flicr2K  |  239K  | 70.7G  |
+| SCHAN-tiny_x2   | Extremely lightweight SR | 3     |  DIV2K + Flicr2K  |  247K  | 32.0G  |
+| SCHAN-tiny_x2   | Extremely lightweight SR | 4     |  DIV2K + Flicr2K  |  258K  | 19.6G  |
 
-Download the models [here](). 
+Download the models [here](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=wnqb). All visual results of SCHAN models can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
 
 - Cd to `code/` and use `params.py` to calculate the Params of the [models](#Models). For example:
 
   ```shell
   cd code
-  python3 params.py SCHAN-light+_x2
+  python params.py SCHAN-light+_x2
   ```
 
 - Cd to `code/` and use `flops.py` to calculate the FLOPs of the [models](#Models). The output image size is 1280x720 when measuring FLOPs for all the scales. For example:
 
   ```shell
   cd code
-  python3 flops.py SCHAN-light+_x2
+  python flops.py SCHAN-light+_x2
   ```
 
 ## Training
@@ -89,7 +89,7 @@ Download the models [here]().
 
   ```shell
   cd code
-  python3 train.py SCHAN-light+_x2
+  python train.py SCHAN-light+_x2
   ```
 
 - x2 pretrained models should be in `save\` before training x3 and x4 models.
@@ -102,34 +102,32 @@ Download the models [here]().
 
   ```shell
   cd code
-  python3 test.py SCHAN-light+_x2
+  python test.py SCHAN-light+_x2
   ```
 
 ## Demo
 
-- Prepare [models](#Models) in `save/`.
+Prepare [models](#Models) in `save/`.
 
-- Prepare input images in `demo/input/`.
+Prepare input images in `demo/input/`.
 
-- Cd to `code/` and use `gpu_demo.py` to do SR with GPU and CUDA. Output images will be saved in `demo/output/`. For example:
-
-  ```shell
-  cd code
-  python3 gpu_demo.py SCHAN-light+_x2
-  ```
-
-- Cd to `code/` and use `cpu_demo.py` to do SR with CPU. Output images will be saved in `demo/output/`. For example:
+Cd to `code/` and use `gpu_demo.py` to do SR on GPU and CUDA. Output images will be saved in `demo/output/`. For example:
 
 ```shell
 cd code
-python3 gpu_demo.py SCHAN-light+_x2
+python gpu_demo.py SCHAN-light+_x2
 ```
 
+Cd to `code/` and use `cpu_demo.py` to do SR on CPU. Output images will be saved in `demo/output/`. For example:
 
+```shell
+cd code
+python cpu_demo.py SCHAN-light+_x2
+```
 
 ## Results
 
-Our Spatial-Channel Hybrid Attention Network (SCHAN) outperforms state-of-the-art SR methods in 3 different model sizes, *i.e.*, SCHAN, SCHAN-light (+), and SCHAN-tiny. Detailed results can be found in the paper. All visual results of SCHAN models can be downloaded [here]().
+Our Spatial-Channel Hybrid Attention Network (SCHAN) outperforms state-of-the-art SR methods in 3 different model sizes, *i.e.*, SCHAN, SCHAN-light (+), and SCHAN-tiny. Detailed results can be found in the paper. All visual results of SCHAN models can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
 
 - Results of SCHAN models in Figure 1 of the main paper. It shows the performance and model complexity comparison on Set14  benchmark for x2 super-resolution. The circle radius indicates the model size. The proposed Spatial-Channel Hybrid Attention Network (SCHAN) models trained on DIV2K (hollow circle) and DF2K (solid circle) outperform the latest state-of-the-art SR methods, *i.e.*, SwinIR , ELAN, CAT-R, SwinIR-light, ELAN-light, and VapSR.
 
@@ -157,14 +155,14 @@ Our Spatial-Channel Hybrid Attention Network (SCHAN) outperforms state-of-the-ar
 </p>
 
 
-- visual comparison (x4) in the main paper.
+- Visual comparison (x4) in the main paper.
 
 <p align="center">
   <img width="900" src="figs/fig3.jpg">
 </p>
 
 
-- visual comparison (x4) in the supplementary material.
+- Visual comparison (x4) in the supplementary material.
 
 <p align="center">
   <img width="900" src="figs/suppfig1.jpg">
@@ -179,7 +177,7 @@ If you find the code helpful in your resarch or work, please cite the following 
 @inproceedings{Li2023SCHAN,
     title={SCHAN: Spatial-Channel Hybrid Attention Network for Single Image Super-Resolution},
     author={Li, Hesong and Fu, Ying and Zhang, Yulun and Zhang, Debing},
-    booktitle={ICCV},
+    booktitle={XXX},
     year={2023}
 }
 ```

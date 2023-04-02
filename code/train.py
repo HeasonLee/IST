@@ -17,8 +17,7 @@ model = nn.DataParallel(model).to(device)
 batch_size = 64
 data_augment = 80
 patch_size = 64 * scale
-# data_path = '/share/lihesong/SR_datasets/'
-data_path = '/mnt/mmtech01/dataset/SR_datasets/SR_datasets/'
+data_path = '../data/'
 save_path = '../save/'
 log_path = '../log/'
 train_dataset = 'DIV2K' if name.split('_x')[0] == 'SCHAN-light' else 'DF2K'  # DIV2K, DF2K

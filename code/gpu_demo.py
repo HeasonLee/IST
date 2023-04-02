@@ -4,7 +4,6 @@ import sys
 from data_utils import *
 from schan import get_model
 
-print(1)
 name = sys.argv[1]
 in_path = '../demo/input/'
 out_path = '../demo/output/'
