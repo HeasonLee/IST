@@ -235,7 +235,7 @@ def get_model(name):
     tok_size = [1, 1, 1, 4, 2, 1]
     win_size = [4, 8, 16, 16, 16, 16]
     win_shift = [win_size[i] // 2 for i in range(head)]
-    block_num = 12
+    block_num = 16
     if 'light' in name:
         block_num = 8
     elif 'tiny' in name:

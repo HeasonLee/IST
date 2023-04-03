@@ -1,4 +1,5 @@
 import torch
+import torch.nn as nn
 import torchvision
 import sys
 from data_utils import *
@@ -13,7 +14,7 @@ pth_path = f'../save/{name}_500.pth'
 model = get_model(name)
 scale = model.scale
 torch.set_num_threads(8)
-dict1 = torch.load(pth_path)['model_state_dict']
+dict1 = torch.load(pth_path, map_location=torch.device('cpu'))['model_state_dict']
 
 dict2 = dict()
 for key in dict1:
