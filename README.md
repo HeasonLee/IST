@@ -1,12 +1,24 @@
-# SCHAN: Spatial-Channel Hybrid Attention Network for Single Image Super-Resolution
+# Information-Shared Transformer for Efficient Image Super-Resolution
 
-Hesong Li, [Ying Fu](https://ying-fu.github.io/), [Yulun Zhang](http://yulunzhang.com/), and Debing Zhang, "SCHAN: Spatial-Channel Hybrid Attention Network for Single Image Super-Resolution", 2023
+Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, [Yulun Zhang](http://yulunzhang.com/), "
+Information-Shared Transformer for Efficient Image Super-Resolution", 2023
 
 [paper] [arXiv] [supplementary material] [[visual results]()] [[pretrained models]()]
 
 ---
 
-> **Abstract:** *Single image super-resolution (SR) aims to reconstruct a high-resolution image from a low-resolution image. Transformer-based SR methods have been proven to be effective in exploring feature self-similarity and have become state-of-the-art SR methods. However, the single embedding method and the simple gap blocks in previous Transformers make the attention maps and the features in different heads and adjacent blocks tend to be similar. It limits Transformers to extract and enhance different types of features. In this paper, we propose Spatial-Channel Hybrid Embedding (SCHE) to make different self-attention heads focus on self-similarity information with different window and patch sizes, and reduce the computational cost of self-attention operations. We also present an efficient convolutional module named Spatial-Channel Hybrid Gate (SCHG). It is inserted before each self-attention operation to play appropriate nonlinear feature conversion and provide more effective input feature maps for the self-attention operations. With the proposed SCHE and SCHG, our Spatial-Channel Hybrid Attention Network (SCHAN) is more effective in feature extraction and outperforms state-of-the-art SR methods in different model sizes.*
+> **Abstract:** Single-image super-resolution (SR) aims to reconstruct high-resolution details from a low-resolution
+> image. Transformer-based methods have achieved great success on SR by using self-attention operations, but the high
+> computational complexity of the self-attention mechanism hinders their application, especially for lightweight models
+> and high-speed applications. In this paper, we propose an efficient SR Transformer architecture, named
+> information-shared Transformer, by increasing feature diversity and sharing channel and spatial information. Firstly, we
+> design a channel-shared gate to enhance the efficiency of feature conversion between self-attention operations. It
+> represents the required nonlinear mapping efficiently via symmetrical double-branch gate structure and channel
+> information sharing. Secondly, we propose spatial-shared embedding to enhance the efficiency of feature embedding for
+> self-attention operations. It embeds patches of different sizes into a token in different self-attention heads, thereby
+> learning multi-scale long-distance dependencies in the image and reducing the computational complexity of self-attention
+> operations by reducing tokens. Experimental results show that with the proposed designs, our information-shared
+> Transformer outperforms state-of-the-art SR methods in different model sizes with higher efficiency.
 >
 > <p align="center">
 > <img width="1000" src="figs/frame.png">
@@ -21,9 +33,9 @@ Hesong Li, [Ying Fu](https://ying-fu.github.io/), [Yulun Zhang](http://yulunzhan
 - NVIDIA GPU + [CUDA](https://developer.nvidia.com/cuda-downloads)
 
 ```bash
-# Clone the github repo and go to the default directory 'SCHAN'.
-git clone https://github.com/HeasonLee/SCHAN.git
-cd SCHAN
+# Clone the github repo and go to the default directory 'IST'.
+git clone https://github.com/HeasonLee/IST.git
+cd IST
 pip install -r requirements.txt
 ```
 
@@ -50,35 +62,37 @@ Download training datasets (DIV2K + Flicr2K) and testing datasets (Set5 + Set14 
 
 ## Models
 
-| Model Name      | Task                     | Scale | Trainning Dataset | Params | FLOPs  |
-| :-------------- | ------------------------ | ----- | :---------------: | :----: | :----: |
-| SCHAN_x2        | Classic SR               | 2     |  DIV2K + Flicr2K  | 11.58M | 2.90T  |
-| SCHAN_x3        | Classic SR               | 3     |  DIV2K + Flicr2K  | 11.61M | 1.28T  |
-| SCHAN_x4        | Classic SR               | 4     |  DIV2K + Flicr2K  | 11.64M | 0.76T  |
-| SCHAN-light_x2  | Lightweight SR           | 2     |       DIV2K       |  581K  | 165.5G |
-| SCHAN-light_x3  | Lightweight SR           | 3     |       DIV2K       |  589K  | 73.7G  |
-| SCHAN-light_x4  | Lightweight SR           | 4     |       DIV2K       |  600K  | 44.4G  |
-| SCHAN-light+_x2 | Lightweight SR           | 2     |  DIV2K + Flicr2K  |  581K  | 165.5G |
-| SCHAN-light+_x3 | Lightweight SR           | 3     |  DIV2K + Flicr2K  |  589K  | 73.7G  |
-| SCHAN-light+_x4 | Lightweight SR           | 4     |  DIV2K + Flicr2K  |  600K  | 44.4G  |
-| SCHAN-tiny_x2   | Extremely lightweight SR | 2     |  DIV2K + Flicr2K  |  239K  | 70.7G  |
-| SCHAN-tiny_x2   | Extremely lightweight SR | 3     |  DIV2K + Flicr2K  |  247K  | 32.0G  |
-| SCHAN-tiny_x2   | Extremely lightweight SR | 4     |  DIV2K + Flicr2K  |  258K  | 19.6G  |
+| Model Name     | Task                     | Scale | Trainning Dataset | Params | FLOPs  |
+|:---------------|--------------------------|-------|:-----------------:|:------:|:------:|
+| IST-tiny_x2    | Extremely lightweight SR | 2     |  DIV2K + Flicr2K  |  239K  | 70.7G  |
+| IST-tiny_x2    | Extremely lightweight SR | 3     |  DIV2K + Flicr2K  |  247K  | 32.0G  |
+| IST-tiny_x2    | Extremely lightweight SR | 4     |  DIV2K + Flicr2K  |  258K  | 19.6G  |
+| IST-light*_x2  | Lightweight SR           | 2     |       DIV2K       |  581K  | 165.5G |
+| IST-light\*_x3 | Lightweight SR           | 3     |       DIV2K       |  589K  | 73.7G  |
+| IST-light\*_x4 | Lightweight SR           | 4     |       DIV2K       |  600K  | 44.4G  |
+| IST-light_x2   | Lightweight SR           | 2     |  DIV2K + Flicr2K  |  581K  | 165.5G |
+| IST-light_x3   | Lightweight SR           | 3     |  DIV2K + Flicr2K  |  589K  | 73.7G  |
+| IST-light_x4   | Lightweight SR           | 4     |  DIV2K + Flicr2K  |  600K  | 44.4G  |
+| IST_x2         | Classic SR               | 2     |  DIV2K + Flicr2K  | 11.58M | 2.90T  |
+| IST_x3         | Classic SR               | 3     |  DIV2K + Flicr2K  | 11.61M | 1.28T  |
+| IST_x4         | Classic SR               | 4     |  DIV2K + Flicr2K  | 11.64M | 0.76T  |
 
-Download the models [here](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=wnqb). All visual results of SCHAN models can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
+Download the models [here](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=wnqb). All visual results of IST models
+can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
 
 - Cd to `code/` and use `params.py` to calculate the Params of the [models](#Models). For example:
 
   ```shell
   cd code
-  python params.py SCHAN-light+_x2
+  python params.py IST-light_x2
   ```
 
-- Cd to `code/` and use `flops.py` to calculate the FLOPs of the [models](#Models). The output image size is 1280x720 when measuring FLOPs for all the scales. For example:
+- Cd to `code/` and use `flops.py` to calculate the FLOPs of the [models](#Models). The output image size is 1280x720
+  when measuring FLOPs for all the scales. For example:
 
   ```shell
   cd code
-  python flops.py SCHAN-light+_x2
+  python flops.py IST-light_x2
   ```
 
 ## Training
@@ -89,7 +103,7 @@ Download the models [here](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=w
 
   ```shell
   cd code
-  python train.py SCHAN-light+_x2
+  python train.py IST-light_x2
   ```
 
 - x2 pretrained models should be in `save\` before training x3 and x4 models.
@@ -102,7 +116,7 @@ Download the models [here](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=w
 
   ```shell
   cd code
-  python test.py SCHAN-light+_x2
+  python test.py IST-light_x2
   ```
 
 ## Demo
@@ -115,70 +129,76 @@ Cd to `code/` and use `gpu_demo.py` to do SR on GPU and CUDA. Output images will
 
 ```shell
 cd code
-python gpu_demo.py SCHAN-light+_x2
+python gpu_demo.py IST-light_x2
 ```
 
 Cd to `code/` and use `cpu_demo.py` to do SR on CPU. Output images will be saved in `demo/output/`. For example:
 
 ```shell
 cd code
-python cpu_demo.py SCHAN-light+_x2
+python cpu_demo.py IST-light_x2
 ```
 
 ## Results
 
-Our Spatial-Channel Hybrid Attention Network (SCHAN) outperforms state-of-the-art SR methods in 3 different model sizes, *i.e.*, SCHAN, SCHAN-light (+), and SCHAN-tiny. Detailed results can be found in the paper. All visual results of SCHAN models can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
+Our Information-Shared Transformer (IST) outperforms state-of-the-art SR methods in 3 different model sizes, *i.e.*,
+IST, IST-light (\*), and IST-tiny. Detailed results can be found in the paper. All visual results of IST models can be
+downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
 
-- Results of SCHAN models in Figure 1 of the main paper. It shows the performance and model complexity comparison on Set14  benchmark for x2 super-resolution. The circle radius indicates the model size. The proposed Spatial-Channel Hybrid Attention Network (SCHAN) models trained on DIV2K (hollow circle) and DF2K (solid circle) outperform the latest state-of-the-art SR methods, *i.e.*, SwinIR , ELAN, CAT-R, SwinIR-light, ELAN-light, and VapSR.
-
-<p align="center">
-  <img width="500" src="figs/fig1.jpg">
-</p>
-
-- Results of SCHAN in Table 2 of the main paper.
-
-<p align="center">
-  <img width="900" src="figs/tab2.jpg">
-</p>
-
-- Results of SCHAN-light and SCHAN-light+ in Table 3 of the main paper.
+- Results of IST models in Figure 1 of the main paper. It shows the performance and model complexity comparison on Set14
+  benchmark for x2 super-resolution. The circle radius indicates the model size. The proposed Information-Shared
+  Transformer (IST) models trained on DIV2K (hollow circle) and DF2K (solid circle) outperform the latest
+  state-of-the-art SR methods, *i.e.*, SwinIR , ELAN, CAT-R, SwinIR-light, ELAN-light, SAFMN, DLGSANet and VapSR.
 
 <p align="center">
-  <img width="900" src="figs/tab3.jpg">
+  <img width="500" src="figs/fig1.png">
 </p>
-
-
-- Results of SCHAN-tiny in Table 4 of the main paper.
+- Results of IST-tiny in Table 4 of the paper.
 
 <p align="center">
-  <img width="900" src="figs/tab4.jpg">
+  <img width="900" src="figs/table2.png">
 </p>
 
-
-- Visual comparison (x4) in the main paper.
+- Results of IST-light and IST-light+ in Table 3 of the paper.
 
 <p align="center">
-  <img width="900" src="figs/fig3.jpg">
+  <img width="900" src="figs/table3.png">
 </p>
 
-
-- Visual comparison (x4) in the supplementary material.
+- Results of IST in Table 2 of the paper.
 
 <p align="center">
-  <img width="900" src="figs/suppfig1.jpg">
-  <img width="900" src="figs/suppfig2.jpg">
+  <img width="900" src="figs/table4.png">
 </p>
+- Visual comparison (x4) of tiny methods.
+
+<p align="center">
+  <img width="900" src="figs/resulttiny.png">
+</p>
+
+- Visual comparison (x4) of light methods.
+
+<p align="center">
+  <img width="900" src="figs/resultlight.png">
+</p>
+
+- Visual comparison (x4) of large methods.
+
+<p align="center">
+  <img width="900" src="figs/resultlarge.png">
+</p>
+
 
 ## Citation
 
 If you find the code helpful in your resarch or work, please cite the following paper(s).
 
 ```
-@inproceedings{Li2023SCHAN,
-    title={SCHAN: Spatial-Channel Hybrid Attention Network for Single Image Super-Resolution},
-    author={Li, Hesong and Fu, Ying and Zhang, Yulun and Zhang, Debing},
-    booktitle={XXX},
-    year={2023}
+@inproceedings{Li2024IST,
+    title={Information-Shared Transformer for Efficient Image Super-Resolution},
+    author={Li, Hesong and Fu, Ying and Zhang, Debing and Zhang, Yulun},
+    booktitle={IEEE Transactions on Pattern Analysis and Machine Intelligence},
+    year={2024}
 }
 ```
 

@@ -1,13 +1,14 @@
-from torch.utils.data import DataLoader
-import random
-import numpy as np
 import math
-import imageio
-import torch
-from pytorch_msssim import ssim
-import torch.utils.data as data
-import skimage.color as sc
 import os
+import random
+
+import imageio
+import numpy as np
+import skimage.color as sc
+import torch
+import torch.utils.data as data
+from pytorch_msssim import ssim
+from torch.utils.data import DataLoader
 
 
 def rgb_to_ycbcr(image: torch.Tensor) -> torch.Tensor:
@@ -73,7 +74,7 @@ class Benchmark(data.Dataset):
 
         LEN = len(self.hr_filenames)
         for i in range(LEN):
-            lr_image, hr_image = imageio.imread(self.lr_filenames[i], pilmode="RGB"), imageio.imread(
+            lr_image, hr_image = imageio.v2.imread(self.lr_filenames[i], pilmode="RGB"), imageio.v2.imread(
                 self.hr_filenames[i], pilmode="RGB")
             if self.colors == 1:
                 lr_image, hr_image = sc.rgb2ycbcr(lr_image)[:, :, 0:1], sc.rgb2ycbcr(hr_image)[:, :, 0:1]
@@ -99,7 +100,7 @@ def crop_patch(lr, hr, patch_size, scale, augment=True):
     lp = patch_size // scale
     lx, ly = random.randrange(0, lr_w - lp + 1), random.randrange(0, lr_h - lp + 1)
     hx, hy = lx * scale, ly * scale
-    lr_patch, hr_patch = lr[ly:ly+lp, lx:lx+lp, :], hr[hy:hy+hp, hx:hx+hp, :]
+    lr_patch, hr_patch = lr[ly:ly + lp, lx:lx + lp, :], hr[hy:hy + hp, hx:hx + hp, :]
     # augment data
     if augment:
         hflip = random.random() > 0.5
@@ -107,7 +108,7 @@ def crop_patch(lr, hr, patch_size, scale, augment=True):
         rot90 = random.random() > 0.5
         if hflip: lr_patch, hr_patch = lr_patch[:, ::-1, :], hr_patch[:, ::-1, :]
         if vflip: lr_patch, hr_patch = lr_patch[::-1, :, :], hr_patch[::-1, :, :]
-        if rot90: lr_patch, hr_patch = lr_patch.transpose(1,0,2), hr_patch.transpose(1,0,2)
+        if rot90: lr_patch, hr_patch = lr_patch.transpose(1, 0, 2), hr_patch.transpose(1, 0, 2)
         # numpy to tensor
     lr_patch, hr_patch = ndarray2tensor(lr_patch), ndarray2tensor(hr_patch)
     return lr_patch, hr_patch
@@ -115,9 +116,9 @@ def crop_patch(lr, hr, patch_size, scale, augment=True):
 
 class DF2K(data.Dataset):
     def __init__(
-            self, folder,
-            train=True, augment=True, scale=2, colors=1,
-            patch_size=96, repeat=168, train_dataset='DF2K'
+        self, folder,
+        train=True, augment=True, scale=2, colors=1,
+        patch_size=96, repeat=168, train_dataset='DF2K'
     ):
         super(DF2K, self).__init__()
         self.HR_folder = os.path.join(folder, 'DF2K_train', 'HR')
@@ -172,8 +173,8 @@ def create_datasets(batch_size, patch_size, scale, data_path, train_dataset, dat
     colors = 3
     threads = 8
     div2k = DF2K(
-        os.path.join(data_path, 'DIV2K/DIV2K_train_HR'),
-        os.path.join(data_path, 'DIV2K/DIV2K_train_LR_bicubic'),
+        # os.path.join(data_path, 'DIV2K/DIV2K_train_HR'),
+        # os.path.join(data_path, 'DIV2K/DIV2K_train_LR_bicubic'),
         os.path.join(data_path, 'DF2K_train'),
         train=True,
         augment=True,
@@ -183,7 +184,8 @@ def create_datasets(batch_size, patch_size, scale, data_path, train_dataset, dat
         repeat=data_augment,
         train_dataset=train_dataset
     )
-    train_dataloader = DataLoader(dataset=div2k, num_workers=threads, batch_size=batch_size, shuffle=True, pin_memory=True, drop_last=True)
+    train_dataloader = DataLoader(dataset=div2k, num_workers=threads, batch_size=batch_size, shuffle=True,
+                                  pin_memory=True, drop_last=True)
 
     valid_dataloaders = []
     set5_hr_path = os.path.join(data_path, 'benchmark/Set5/HR')
@@ -196,17 +198,17 @@ def create_datasets(batch_size, patch_size, scale, data_path, train_dataset, dat
     valid_dataloaders += [{'name': 'Set14', 'dataloader': DataLoader(dataset=set14, batch_size=1, shuffle=False)}]
     b100_hr_path = os.path.join(data_path, 'benchmark/BSD100/HR')
     b100_lr_path = os.path.join(data_path, 'benchmark/BSD100/LR_bicubic')
-    b100  = Benchmark(b100_hr_path, b100_lr_path, scale=scale, colors=colors)
+    b100 = Benchmark(b100_hr_path, b100_lr_path, scale=scale, colors=colors)
     valid_dataloaders += [{'name': 'BSD100', 'dataloader': DataLoader(dataset=b100, batch_size=1, shuffle=False)}]
     u100_hr_path = os.path.join(data_path, 'benchmark/Urban100/HR')
     u100_lr_path = os.path.join(data_path, 'benchmark/Urban100/LR_bicubic')
-    u100  = Benchmark(u100_hr_path, u100_lr_path, scale=scale, colors=colors)
+    u100 = Benchmark(u100_hr_path, u100_lr_path, scale=scale, colors=colors)
     valid_dataloaders += [{'name': 'Urban100', 'dataloader': DataLoader(dataset=u100, batch_size=1, shuffle=False)}]
     manga_hr_path = os.path.join(data_path, 'benchmark/Manga109/HR')
     manga_lr_path = os.path.join(data_path, 'benchmark/Manga109/LR_bicubic')
     manga = Benchmark(manga_hr_path, manga_lr_path, scale=scale, colors=colors)
     valid_dataloaders += [{'name': 'Manga109', 'dataloader': DataLoader(dataset=manga, batch_size=1, shuffle=False)}]
-    
+
     if len(valid_dataloaders) == 0:
         print('select no dataset for evaluation!')
     else:

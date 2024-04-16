@@ -1,7 +1,13 @@
 import sys
+import time
+
+from torch import nn
+from torch.backends import cudnn
+from torch.optim.lr_scheduler import MultiStepLR
+from tqdm import tqdm
 
 from data_utils import *
-from schan import get_model
+from ist import get_model
 
 # bring model to device
 name = sys.argv[1]
@@ -9,7 +15,7 @@ model = get_model(name)
 scale = model.scale
 os.environ['CUDA_DEVICE_ORDER'] = 'PCI_BUS_ID'
 device = torch.device('cuda')
-torch.backends.cudnn.benchmark = True
+cudnn.benchmark = True
 torch.set_num_threads(8)
 model = nn.DataParallel(model).to(device)
 
@@ -20,7 +26,7 @@ patch_size = 64 * scale
 data_path = '../data/'
 save_path = '../save/'
 log_path = '../log/'
-train_dataset = 'DIV2K' if name.split('_x')[0] == 'SCHAN-light' else 'DF2K'  # DIV2K, DF2K
+train_dataset = 'DIV2K' if name.split('_x')[0] == 'IST-light*' else 'DF2K'  # DIV2K, DF2K
 milestones = [250, 400, 425, 450, 475]
 learning_rate = 2e-4
 gamma = 0.5
@@ -32,13 +38,13 @@ pretrain = None
 # use x2 pretrained model to train x3 and x4 models
 if scale != 2:
     pretrain = name.replace('_x3', '_x2').replace('_x4', '_x2') + '_500.pth'
-if sys.argv[1].split('_')[0] == 'SCHAN':
+if sys.argv[1].split('_')[0] == 'IST':
     batch_size = 32
     data_augment = 10
 
 # get data loader
 train_dataloader, valid_dataloaders = create_datasets(batch_size, patch_size, scale,
-                                                  data_path, train_dataset, data_augment)
+                                                      data_path, train_dataset, data_augment)
 
 # get loss and optimizer
 loss_func = nn.L1Loss()
@@ -74,6 +80,7 @@ for epoch in range(start_epoch, epochs + 1):
     model = model.train()
     opt_lr = scheduler.get_last_lr()
     print('##==========={}-training, Epoch: {}, lr: {} =============##'.format('fp32', epoch, opt_lr))
+    avg_loss = 0
     for iter, batch in enumerate(train_dataloader):
         print(1)
         optimizer.zero_grad()

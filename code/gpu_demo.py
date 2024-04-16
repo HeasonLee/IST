@@ -1,9 +1,10 @@
-import torch
+import sys
+
 import torch.nn as nn
 import torchvision
-import sys
+
 from data_utils import *
-from schan import get_model
+from ist import get_model
 
 name = sys.argv[1]
 in_path = '../demo/input/'

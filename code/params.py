@@ -1,19 +1,21 @@
 import sys
+
 from ptflops import get_model_complexity_info as info
-from schan import SCHAN
+
+from ist import IST
 
 name = sys.argv[1]
 name = name.split('_x')
 scale = int(name[1])
 name = name[0]
-win_ch = [30 if name == 'SCHAN' else 10] * 6
+win_ch = [30 if name == 'IST' else 10] * 6
 ch = sum(win_ch)
 head = len(win_ch)
-schg_ch = 360
+csg_ch = 360
 if 'light' in name:
-    schg_ch = 97
+    csg_ch = 97
 elif 'tiny' in name:
-    schg_ch = 77
+    csg_ch = 77
 tok_size = [1, 1, 1, 4, 2, 1]
 win_size = [4, 8, 16, 16, 16, 16]
 win_shift = [win_size[i] // 2 for i in range(head)]
@@ -22,8 +24,8 @@ if 'light' in name:
     block_num = 8
 elif 'tiny' in name:
     block_num = 4
-net0 = SCHAN(win_ch, ch, head, schg_ch, tok_size, win_size, win_shift, 0, scale)
-net1 = SCHAN(win_ch, ch, head, schg_ch, tok_size, win_size, win_shift, 1, scale)
+net0 = IST(win_ch, ch, head, csg_ch, tok_size, win_size, win_shift, 0, scale)
+net1 = IST(win_ch, ch, head, csg_ch, tok_size, win_size, win_shift, 1, scale)
 out_h = 720
 out_w = 1280
 in_h = out_h // scale

@@ -1,7 +1,11 @@
 import sys
 
+from torch import nn
+from torch.backends import cudnn
+from tqdm import tqdm
+
 from data_utils import *
-from schan import get_model
+from ist import get_model
 
 # bring model to device
 name = sys.argv[1]
@@ -33,13 +37,13 @@ pretrain = None
 # use x2 pretrained model to train x3 and x4 models
 if scale != 2:
     pretrain = name.replace('_x3', '_x2').replace('_x4', '_x2') + '_500.pth'
-if sys.argv[1].split('_')[0] == 'SCHAN':
+if sys.argv[1].split('_')[0] == 'IST':
     batch_size = 32
     data_augment = 10
 
 # get data loader
 _, valid_dataloaders = create_datasets(batch_size, patch_size, scale,
-                                                  data_path, train_dataset, data_augment)
+                                       data_path, train_dataset, data_augment)
 
 # read latest weight
 for i in range(epochs, 0, -1):
@@ -79,4 +83,3 @@ for valid_dataloader in valid_dataloaders:
     avg_psnr = round(avg_psnr / len(loader) + 5e-3, 2)
     avg_ssim = round(avg_ssim / len(loader) + 5e-5, 4)
     print(f'{name}: {avg_psnr}/{avg_ssim} ')
-
