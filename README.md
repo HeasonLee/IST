@@ -1,27 +1,15 @@
 # Information-Shared Transformer for Efficient Image Super-Resolution
 
-Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, [Yulun Zhang](http://yulunzhang.com/), "
-Information-Shared Transformer for Efficient Image Super-Resolution", 2023
+Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, [Yulun Zhang](http://yulunzhang.com/), "Information-Shared Transformer for Efficient Image Super-Resolution", 2023
 
 [paper] [arXiv] [supplementary material] [[visual results]()] [[pretrained models]()]
 
 ---
 
-> **Abstract:** Single-image super-resolution (SR) aims to reconstruct high-resolution details from a low-resolution
-> image. Transformer-based methods have achieved great success on SR by using self-attention operations, but the high
-> computational complexity of the self-attention mechanism hinders their application, especially for lightweight models
-> and high-speed applications. In this paper, we propose an efficient SR Transformer architecture, named
-> information-shared Transformer, by increasing feature diversity and sharing channel and spatial information. Firstly, we
-> design a channel-shared gate to enhance the efficiency of feature conversion between self-attention operations. It
-> represents the required nonlinear mapping efficiently via symmetrical double-branch gate structure and channel
-> information sharing. Secondly, we propose spatial-shared embedding to enhance the efficiency of feature embedding for
-> self-attention operations. It embeds patches of different sizes into a token in different self-attention heads, thereby
-> learning multi-scale long-distance dependencies in the image and reducing the computational complexity of self-attention
-> operations by reducing tokens. Experimental results show that with the proposed designs, our information-shared
-> Transformer outperforms state-of-the-art SR methods in different model sizes with higher efficiency.
+> **Abstract:** Single-image super-resolution (SR) aims to reconstruct high-resolution details from a low-resolution image. Transformer-based methods have achieved great success on SR by using self-attention operations, but the high computational complexity of the self-attention mechanism hinders their application, especially for lightweight models and high-speed applications. In this paper, we propose an efficient SR Transformer architecture, named information-shared Transformer, by increasing feature diversity and sharing channel and spatial information. Firstly, we design a channel-shared gate to enhance the efficiency of feature conversion between self-attention operations. It represents the required nonlinear mapping efficiently via symmetrical double-branch gate structure and channel information sharing. Secondly, we propose spatial-shared embedding to enhance the efficiency of feature embedding for self-attention operations. It embeds patches of different sizes into a token in different self-attention heads, thereby learning multi-scale long-distance dependencies in the image and reducing the computational complexity of self-attention operations by reducing tokens. Experimental results show that with the proposed designs, our information-shared Transformer outperforms state-of-the-art SR methods in different model sizes with higher efficiency. 
 >
 > <p align="center">
-> <img width="1000" src="figs/frame.png">
+> <img width="1333" src="figs/frame.png">
 > </p>
 
 ---
@@ -46,13 +34,13 @@ pip install -r requirements.txt
 ## Contents
 
 1. [Datasets](#Datasets)
-1. [Models](#Models)
-1. [Training](#Training)
-1. [Testing](#Testing)
-1. [Demo](#Demo)
-1. [Results](#Results)
-1. [Citation](#Citation)
-1. [Acknowledgements](#Acknowledgements)
+2. [Models](#Models)
+3. [Training](#Training)
+4. [Testing](#Testing)
+5. [Demo](#Demo)
+6. [Results](#Results)
+7. [Citation](#Citation)
+8. [Acknowledgements](#Acknowledgements)
 
 ---
 
@@ -77,8 +65,8 @@ Download training datasets (DIV2K + Flicr2K) and testing datasets (Set5 + Set14 
 | IST_x3         | Classic SR               | 3     |  DIV2K + Flicr2K  | 11.61M | 1.28T  |
 | IST_x4         | Classic SR               | 4     |  DIV2K + Flicr2K  | 11.64M | 0.76T  |
 
-Download the models [here](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=wnqb). All visual results of IST models
-can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
+
+Download the models [here](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=wnqb). All visual results of IST models can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
 
 - Cd to `code/` and use `params.py` to calculate the Params of the [models](#Models). For example:
 
@@ -87,8 +75,7 @@ can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z
   python params.py IST-light_x2
   ```
 
-- Cd to `code/` and use `flops.py` to calculate the FLOPs of the [models](#Models). The output image size is 1280x720
-  when measuring FLOPs for all the scales. For example:
+- Cd to `code/` and use `flops.py` to calculate the FLOPs of the [models](#Models). The output image size is 1280x720 when measuring FLOPs for all the scales. For example:
 
   ```shell
   cd code
@@ -141,14 +128,9 @@ python cpu_demo.py IST-light_x2
 
 ## Results
 
-Our Information-Shared Transformer (IST) outperforms state-of-the-art SR methods in 3 different model sizes, *i.e.*,
-IST, IST-light (\*), and IST-tiny. Detailed results can be found in the paper. All visual results of IST models can be
-downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
+Our Information-Shared Transformer (IST) outperforms state-of-the-art SR methods in 3 different model sizes, *i.e.*, IST, IST-light (\*), and IST-tiny. Detailed results can be found in the paper. All visual results of IST models can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
 
-- Results of IST models in Figure 1 of the main paper. It shows the performance and model complexity comparison on Set14
-  benchmark for x2 super-resolution. The circle radius indicates the model size. The proposed Information-Shared
-  Transformer (IST) models trained on DIV2K (hollow circle) and DF2K (solid circle) outperform the latest
-  state-of-the-art SR methods, *i.e.*, SwinIR , ELAN, CAT-R, SwinIR-light, ELAN-light, SAFMN, DLGSANet and VapSR.
+- Results of IST models in Figure 1 of the main paper. It shows the performance and model complexity comparison on Set14  benchmark for x2 super-resolution. The circle radius indicates the model size. The proposed Information-Shared Transformer (IST) models trained on DIV2K (hollow circle) and DF2K (solid circle) outperform the latest state-of-the-art SR methods, *i.e.*, SwinIR , ELAN, CAT-R, SwinIR-light, ELAN-light, SAFMN, DLGSANet and VapSR.
 
 <p align="center">
   <img width="500" src="figs/fig1.png">
