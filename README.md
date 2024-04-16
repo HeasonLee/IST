@@ -1,6 +1,6 @@
 # Information-Shared Transformer for Efficient Image Super-Resolution
 
-Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, [Yulun Zhang](http://yulunzhang.com/), "Information-Shared Transformer for Efficient Image Super-Resolution", 2023
+Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, [Yulun Zhang](http://yulunzhang.com/), "Information-Shared Transformer for Efficient Image Super-Resolution", 2024
 
 [paper] [arXiv] [supplementary material] [[visual results]()] [[pretrained models]()]
 
