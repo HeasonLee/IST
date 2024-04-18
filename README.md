@@ -177,10 +177,10 @@ Our Information-Shared Transformer (IST) outperforms state-of-the-art SR methods
 If you find the code helpful in your resarch or work, please cite the following paper(s).
 
 ```
-@inproceedings{Li2024IST,
+@article{Li2024IST,
     title={Information-Shared Transformer for Efficient Image Super-Resolution},
     author={Li, Hesong and Fu, Ying and Zhang, Debing and Yuan, Xin and Guo, Yong and Zhang, Yulun},
-    booktitle={IEEE Transactions on Pattern Analysis and Machine Intelligence},
+    booktitle={xxx},
     year={2024}
 }
 ```
