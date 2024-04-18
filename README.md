@@ -1,6 +1,6 @@
 # Information-Shared Transformer for Efficient Image Super-Resolution
 
-Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, [Yulun Zhang](http://yulunzhang.com/), "Information-Shared Transformer for Efficient Image Super-Resolution", 2024
+Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, Xin Yuan, Yong Guo and [Yulun Zhang](http://yulunzhang.com/), "Information-Shared Transformer for Efficient Image Super-Resolution", 2024
 
 [paper] [arXiv] [supplementary material] [[visual results]()] [[pretrained models]()]
 
@@ -135,13 +135,14 @@ Our Information-Shared Transformer (IST) outperforms state-of-the-art SR methods
 <p align="center">
   <img width="500" src="figs/fig1.png">
 </p>
+
 - Results of IST-tiny in Table 4 of the paper.
 
 <p align="center">
   <img width="900" src="figs/table2.png">
 </p>
 
-- Results of IST-light and IST-light+ in Table 3 of the paper.
+- Results of IST-light and IST-light* in Table 3 of the paper.
 
 <p align="center">
   <img width="900" src="figs/table3.png">
@@ -178,7 +179,7 @@ If you find the code helpful in your resarch or work, please cite the following 
 ```
 @inproceedings{Li2024IST,
     title={Information-Shared Transformer for Efficient Image Super-Resolution},
-    author={Li, Hesong and Fu, Ying and Zhang, Debing and Zhang, Yulun},
+    author={Li, Hesong and Fu, Ying and Zhang, Debing and Yuan, Xin and Guo, Yong and Zhang, Yulun},
     booktitle={IEEE Transactions on Pattern Analysis and Machine Intelligence},
     year={2024}
 }
