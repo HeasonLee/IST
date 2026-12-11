@@ -1,6 +1,6 @@
 # Information-Shared Transformer for Efficient Image Super-Resolution
 
-Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, Xin Yuan, Yong Guo and [Yulun Zhang](http://yulunzhang.com/), "Information-Shared Transformer for Efficient Image Super-Resolution", 2026 accepted by IEEE PAMI
+Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, Xin Yuan, Yong Guo and [Yulun Zhang](http://yulunzhang.com/), "Information-Shared Transformer for Efficient Image Super-Resolution", 2026 accepted by IEEE TPAMI
 
 [paper](https://ieeexplore.ieee.org/abstract/document/11814243) 
 
