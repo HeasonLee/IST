@@ -1,8 +1,8 @@
-# Information-Shared Transformer for Efficient Image Super-Resolution
+<img width="623" height="651" alt="image" src="https://github.com/user-attachments/assets/86fe634b-d104-4e6c-b28e-bab2d87588c2" /># Information-Shared Transformer for Efficient Image Super-Resolution
 
 Hesong Li, [Ying Fu](https://ying-fu.github.io/), Debing Zhang, Xin Yuan, Yong Guo and [Yulun Zhang](http://yulunzhang.com/), "Information-Shared Transformer for Efficient Image Super-Resolution", 2026 accepted by IEEE PAMI
 
-[paper] [arXiv] [supplementary material] [[visual results]()] [[pretrained models]()]
+[paper](https://ieeexplore.ieee.org/abstract/document/11814243) 
 
 ---
 
@@ -178,10 +178,13 @@ If you find the code helpful in your resarch or work, please cite the following 
 
 ```
 @article{Li2024IST,
-    title={Information-Shared Transformer for Efficient Image Super-Resolution},
-    author={Li, Hesong and Fu, Ying and Zhang, Debing and Yuan, Xin and Guo, Yong and Zhang, Yulun},
-    booktitle={xxx},
-    year={2024}
+    title   = {Information-Shared Transformer for Efficient Image Super-Resolution},
+    author  = {Li, Hesong and Fu, Ying and Zhang, Debin and Yuan, Xin and Guo, Yong and Zhang, Yulun},
+    journal = {IEEE Transactions on Pattern Analysis and Machine Intelligence},
+    year    = {2026},
+    month   = nov,
+    note    = {Early Access},
+    doi     = {10.1109/TPAMI.2026.3757264}
 }
 ```
 
