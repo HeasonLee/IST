@@ -46,7 +46,7 @@ pip install -r requirements.txt
 
 ## Datasets
 
-Download training datasets (DIV2K + Flicr2K) and testing datasets (Set5 + Set14 + BSD100 + Urban100 + Manga109) [here](https://pan.baidu.com/s/1moT1upzaDLQabFiXrmOBXg?pwd=dlv4),  decompress them together, and replace the folder `data/` in this depository with the decompressed foder `data/`.
+Download training datasets (DIV2K + Flicr2K) and testing datasets (Set5 + Set14 + BSD100 + Urban100 + Manga109) via [Baidu Netdisk](https://pan.baidu.com/s/1moT1upzaDLQabFiXrmOBXg?pwd=dlv4) or [kaggle](https://www.kaggle.com/datasets/heasonlee/df2k-sr),  decompress them together, and replace the folder `data/` in this depository with the decompressed foder `data/`.
 
 ## Models
 
@@ -66,7 +66,7 @@ Download training datasets (DIV2K + Flicr2K) and testing datasets (Set5 + Set14 
 | IST_x4         | Classic SR               | 4     |  DIV2K + Flicr2K  | 11.64M | 0.76T  |
 
 
-Download the models [here](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=wnqb). All visual results of IST models can be downloaded [here](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2).
+Download the models via [Baidu Netdisk](https://pan.baidu.com/s/1GY7nJS5LnJ3er8jzFQELjg?pwd=wnqb) or [GoogleDrive](https://drive.google.com/file/d/1lozQTKd7MUYJYrb6eDITLhjmnZzeuABN/view?usp=sharing). All visual results of IST models can be downloaded via [Baidu Netdisk](https://pan.baidu.com/s/1KaCZyencpS2UqmeovLcR3g?pwd=o2z2) or [GoogleDrive](https://drive.google.com/file/d/1kS1TEH5OSLnUQ9q6BSgVskTar3SlKo6D/view?usp=sharing).
 
 - Cd to `code/` and use `params.py` to calculate the Params of the [models](#Models). For example:
 
